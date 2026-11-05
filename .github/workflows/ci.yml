@@ -1,4 +1,4 @@
-name: CI (Test & Lint)
+name: "CI: test & lint"
 
 on:
   push:
