@@ -4,79 +4,111 @@
     "y": 0
   },
   "crates/cli/db": {
-    "x": -320,
+    "x": -340,
     "y": -150
   },
   "crates/browser": {
-    "x": -320,
+    "x": -340,
     "y": 120
   },
   "proxy-forwarder": {
-    "x": -650,
+    "x": -680,
     "y": 40
   },
   "chromium-runtime": {
-    "x": -650,
-    "y": 210
+    "x": -680,
+    "y": 220
   },
   "process-pty": {
-    "x": -320,
-    "y": 310
+    "x": -340,
+    "y": 320
   },
   "mcp-server": {
     "x": 0,
-    "y": -230
+    "y": -250
   },
   "tuquet/skills-pack": {
-    "x": -320,
-    "y": -340
-  },
-  "@operon/sdk": {
-    "x": 320,
-    "y": -120
-  },
-  "@operon/kernel": {
-    "x": 320,
-    "y": 120
-  },
-  "operon-system/console": {
-    "x": 643,
-    "y": -2
-  },
-  "tauri-desktop": {
-    "x": 742,
-    "y": -336
+    "x": -340,
+    "y": -350
   },
   "ci-docs": {
     "x": 0,
-    "y": 240
+    "y": 260
+  },
+  "@operon/sdk": {
+    "x": 340,
+    "y": -130
+  },
+  "@operon/kernel": {
+    "x": 340,
+    "y": 110
+  },
+  "@operon-core/shadcn-ui": {
+    "x": 340,
+    "y": 320
   },
   "@operon/common-ui": {
-    "x": 322,
-    "y": 345
+    "x": 690,
+    "y": 240
   },
   "@operon/layouts": {
-    "x": 660,
-    "y": 239
+    "x": 690,
+    "y": 90
+  },
+  "operon-system/console": {
+    "x": 690,
+    "y": -70
+  },
+  "tauri-desktop": {
+    "x": 690,
+    "y": -250
   },
   "apps/browsers": {
-    "x": 1000,
-    "y": -180
+    "x": 1070,
+    "y": -240
   },
   "apps/tasks": {
-    "x": 1000,
-    "y": -50
+    "x": 1070,
+    "y": -110
   },
   "apps/actions": {
-    "x": 1000,
-    "y": 80
+    "x": 1070,
+    "y": 20
   },
   "apps/chat": {
-    "x": 1000,
-    "y": 210
+    "x": 1070,
+    "y": 150
   },
   "apps/workspaces": {
-    "x": 1000,
-    "y": 340
+    "x": 1070,
+    "y": 280
+  },
+  "apps/secrets": {
+    "x": 1070,
+    "y": 410
+  },
+  "apps/system": {
+    "x": 1070,
+    "y": 540
+  },
+  "@operon/grid-view": {
+    "x": 200,
+    "y": 470
+  },
+  "@operon/stores": {
+    "x": 450,
+    "y": 470
+  },
+  "@operon/access": {
+    "x": 700,
+    "y": 470
+  },
+  "@operon/base-kit": {
+    "x": 200,
+    "y": 600
+  },
+  "@operon/locales": {
+    "x": 560,
+    "y": 600
   }
 }

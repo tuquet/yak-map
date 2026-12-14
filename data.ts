@@ -23,6 +23,7 @@ const colors = {
   browser: '#f97316',
   data: '#10b981',
   shell: '#06b6d4',
+  ui: '#ec4899',
   tauri: '#6366f1',
   ai: '#8b5cf6',
   infra: '#f59e0b',
@@ -90,6 +91,14 @@ export const primary: ProjectNode[] = [
     from: [{ name: 'mcp-server', label: 'Tool Workflows' }],
   },
   {
+    name: 'ci-docs',
+    display: 'Specs, Glossary & Local CI',
+    link: 'https://github.com/operon-system/operon/tree/main/docs',
+    color: colors.infra,
+    dashed: true,
+    from: [{ name: 'operon-system/operon', label: 'Contracts & Gates' }],
+  },
+  {
     name: '@operon/sdk',
     display: '@operon/sdk (OpenAPI + SSE)',
     link: 'https://github.com/operon-system/console/tree/main/packages/sdk',
@@ -105,14 +114,37 @@ export const primary: ProjectNode[] = [
     deps: ['operon-system/operon'],
   },
   {
+    name: '@operon-core/shadcn-ui',
+    display: '@core/ui-kit (Shadcn, Form & Popup)',
+    link: 'https://github.com/operon-system/console/tree/main/packages/@core/ui-kit',
+    color: colors.ui,
+    from: [{ name: '@operon/kernel', label: 'Custom Primitives' }],
+  },
+  {
+    name: '@operon/common-ui',
+    display: '@operon/common-ui (VxeTable & Portals)',
+    link: 'https://github.com/operon-system/console/tree/main/packages/effects/common-ui',
+    color: colors.ui,
+    from: [{ name: '@operon-core/shadcn-ui', label: 'Custom VxeGrid & Sheet' }],
+    deps: ['@operon/kernel'],
+  },
+  {
+    name: '@operon/layouts',
+    display: '@operon/layouts (VS Code Workbench)',
+    link: 'https://github.com/operon-system/console/tree/main/packages/effects/layouts',
+    color: colors.ui,
+    from: [{ name: '@operon/common-ui', label: 'Notifs & Sidebars' }],
+  },
+  {
     name: 'operon-system/console',
-    display: 'Console Host Shell (Vue 3)',
+    display: 'Console Host Shell (apps/shell)',
     link: 'https://github.com/operon-system/console',
     color: colors.shell,
     from: [
       { name: '@operon/kernel', label: 'Mounts Micro-Apps' },
-      { name: '@operon/sdk', label: 'Typed Endpoints' },
+      { name: '@operon/layouts', label: 'Workbench Shell' },
     ],
+    deps: ['@operon/sdk'],
   },
   {
     name: 'tauri-desktop',
@@ -121,32 +153,6 @@ export const primary: ProjectNode[] = [
     color: colors.tauri,
     from: [{ name: 'operon-system/console', label: 'Native Window & IPC' }],
     deps: ['operon-system/operon'],
-  },
-  {
-    name: 'ci-docs',
-    display: 'Specs, Glossary & Local CI',
-    link: 'https://github.com/operon-system/operon/tree/main/docs',
-    color: colors.infra,
-    dashed: true,
-    from: [{ name: 'operon-system/operon', label: 'Contracts & Gates' }],
-  },
-]
-
-export const secondary: ProjectNode[] = [
-  {
-    name: '@operon/common-ui',
-    display: '@operon/common-ui (VxeGrid & Portals)',
-    link: 'https://github.com/operon-system/console/tree/main/packages/effects/common-ui',
-    color: colors.shell,
-    from: [{ name: '@operon/kernel', label: 'Async Action & Sidebar Portal' }],
-  },
-  {
-    name: '@operon/layouts',
-    display: '@operon/layouts (Workbench & Notifs)',
-    link: 'https://github.com/operon-system/console/tree/main/packages/effects/layouts',
-    color: colors.shell,
-    from: [{ name: 'operon-system/console', label: 'VS Code Workbench' }],
-    deps: ['@operon/common-ui'],
   },
   {
     name: 'apps/browsers',
@@ -166,7 +172,7 @@ export const secondary: ProjectNode[] = [
   },
   {
     name: 'apps/actions',
-    display: 'apps/actions (CI Logs & Runs)',
+    display: 'apps/actions (Workflows & CI Logs)',
     link: 'https://github.com/operon-system/console/tree/main/apps/actions',
     color: colors.infra,
     from: [{ name: 'operon-system/console', label: 'Micro-App' }],
@@ -182,18 +188,71 @@ export const secondary: ProjectNode[] = [
   },
   {
     name: 'apps/workspaces',
-    display: 'apps/workspaces, secrets & system',
+    display: 'apps/workspaces (Scope & Isolation)',
     link: 'https://github.com/operon-system/console/tree/main/apps/workspaces',
     color: colors.data,
-    from: [{ name: 'operon-system/console', label: 'Workspace & Access' }],
+    from: [{ name: 'operon-system/console', label: 'Micro-App' }],
     deps: ['crates/cli/db'],
+  },
+  {
+    name: 'apps/secrets',
+    display: 'apps/secrets & access-tokens',
+    link: 'https://github.com/operon-system/console/tree/main/apps/secrets',
+    color: colors.data,
+    from: [{ name: 'operon-system/console', label: 'Vault & API Tokens' }],
+    deps: ['crates/cli/db'],
+  },
+  {
+    name: 'apps/system',
+    display: 'apps/system (Health, Metrics & Logs)',
+    link: 'https://github.com/operon-system/console/tree/main/apps/system',
+    color: colors.cli,
+    from: [{ name: 'operon-system/console', label: 'Telemetry & Ops' }],
+    deps: ['operon-system/operon'],
   },
 ]
 
-secondary.forEach((p, idx) => {
+export const secondary: ProjectNode[] = [
+  {
+    name: '@operon/grid-view',
+    display: '@operon/grid-view (Window Matrix)',
+    link: 'https://github.com/operon-system/console/tree/main/packages/effects/grid-view',
+    color: colors.ui,
+    from: [{ name: '@operon-core/shadcn-ui', label: 'Grid Layout Preview' }],
+    deps: ['apps/browsers'],
+  },
+  {
+    name: '@operon/stores',
+    display: '@operon/stores & @operon/hooks',
+    link: 'https://github.com/operon-system/console/tree/main/packages/stores',
+    color: colors.shell,
+    from: [{ name: '@operon/kernel', label: 'Pinia & Composables' }],
+  },
+  {
+    name: '@operon/access',
+    display: '@operon/access & @operon/preferences',
+    link: 'https://github.com/operon-system/console/tree/main/packages/effects/access',
+    color: colors.shell,
+    from: [{ name: 'operon-system/console', label: 'Guards & Theme Config' }],
+  },
+  {
+    name: '@operon/base-kit',
+    display: '@operon/utils, constants, types, styles',
+    link: 'https://github.com/operon-system/console/tree/main/packages/utils',
+    color: colors.shell,
+    from: [{ name: '@operon/sdk', label: 'Shared JS Foundation' }],
+  },
+  {
+    name: '@operon/locales',
+    display: '@operon/locales & @operon/icons (i18n)',
+    link: 'https://github.com/operon-system/console/tree/main/packages/locales',
+    color: colors.ui,
+    from: [{ name: '@operon/common-ui', label: 'en-US / vi-VN & SVGs' }],
+  },
+]
+
+secondary.forEach((p) => {
   p.faded = false
-  if (idx)
-    p.animateStop = false
 })
 
 export const all = [
