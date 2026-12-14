@@ -1,62 +1,82 @@
 {
-  "tuquet/cli": {
+  "operon-system/operon": {
     "x": 0,
     "y": 0
   },
-  "tuquet/runner": {
-    "x": -280,
-    "y": -140
+  "crates/cli/db": {
+    "x": -320,
+    "y": -150
   },
-  "tuquet/automation": {
-    "x": -280,
-    "y": 140
+  "crates/browser": {
+    "x": -320,
+    "y": 120
   },
-  "tuquet/browser": {
-    "x": -520,
-    "y": 0
+  "proxy-forwarder": {
+    "x": -650,
+    "y": 40
   },
-  "tuquet/storage": {
-    "x": -520,
+  "chromium-runtime": {
+    "x": -650,
+    "y": 210
+  },
+  "process-pty": {
+    "x": -320,
+    "y": 310
+  },
+  "mcp-server": {
+    "x": 0,
+    "y": -230
+  },
+  "tuquet/skills-pack": {
+    "x": -320,
+    "y": -340
+  },
+  "@operon/sdk": {
+    "x": 320,
+    "y": -120
+  },
+  "@operon/kernel": {
+    "x": 320,
+    "y": 120
+  },
+  "operon-system/console": {
+    "x": 643,
+    "y": -2
+  },
+  "tauri-desktop": {
+    "x": 742,
+    "y": -336
+  },
+  "ci-docs": {
+    "x": 0,
+    "y": 240
+  },
+  "@operon/common-ui": {
+    "x": 322,
+    "y": 345
+  },
+  "@operon/layouts": {
+    "x": 660,
+    "y": 239
+  },
+  "apps/browsers": {
+    "x": 1000,
     "y": -180
   },
-  "tuquet/cloud": {
-    "x": 300,
-    "y": -140
+  "apps/tasks": {
+    "x": 1000,
+    "y": -50
   },
-  "tuquet/bot": {
-    "x": 560,
-    "y": -140
+  "apps/actions": {
+    "x": 1000,
+    "y": 80
   },
-  "tuquet/lib": {
-    "x": 300,
-    "y": 120
+  "apps/chat": {
+    "x": 1000,
+    "y": 210
   },
-  "tuquet/faker": {
-    "x": 560,
-    "y": 120
-  },
-  "tuquet/skills": {
-    "x": -200,
-    "y": 260
-  },
-  "tuquet/extension-runner": {
-    "x": -460,
-    "y": 260
-  },
-  "tuquet/vue-ui": {
-    "x": 160,
-    "y": 280
-  },
-  "tuquet/md-export": {
-    "x": 320,
+  "apps/workspaces": {
+    "x": 1000,
     "y": 340
-  },
-  "tuquet/vue-table": {
-    "x": 460,
-    "y": 280
-  },
-  "tuquet/lunar": {
-    "x": 600,
-    "y": 280
   }
 }

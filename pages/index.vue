@@ -61,6 +61,7 @@ function prev() {
         <a text-2xl href="https://github.com/tuquet/yak-map" target="_blank" hover:underline>
           Yak Map
         </a>
+        <span text-xs op50>Operon Local-First Architecture</span>
       </div>
     </div>
     <div v-if="!query.embedded" flex="~ items-center gap-0.5" fixed right-4 top-4 rounded-1rem p2 text-gray backdrop-blur-md>
