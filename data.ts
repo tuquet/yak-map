@@ -25,6 +25,7 @@ const colors = {
   shell: '#06b6d4',
   ui: '#ec4899',
   tauri: '#6366f1',
+  vscode: '#0ea5e9',
   ai: '#8b5cf6',
   infra: '#f59e0b',
 }
@@ -84,8 +85,8 @@ export const primary: ProjectNode[] = [
   },
   {
     name: 'tuquet/skills-pack',
-    display: 'Agent Skills & IDE Extensions',
-    link: 'https://github.com/operon-system/operon/tree/main/extensions',
+    display: 'tuquet/skills-pack (Agent Skills)',
+    link: 'https://github.com/tuquet/skills-pack',
     color: colors.ai,
     dashed: true,
     from: [{ name: 'mcp-server', label: 'Tool Workflows' }],
@@ -153,6 +154,14 @@ export const primary: ProjectNode[] = [
     color: colors.tauri,
     from: [{ name: 'operon-system/console', label: 'Native Window & IPC' }],
     deps: ['operon-system/operon'],
+  },
+  {
+    name: 'extensions/vscode',
+    display: 'extensions/vscode (operon-vscode)',
+    link: 'https://github.com/operon-system/operon/tree/main/extensions/vscode',
+    color: colors.vscode,
+    from: [{ name: '@operon/sdk', label: 'VS Code SSE & REST' }],
+    deps: ['mcp-server', 'operon-system/console'],
   },
   {
     name: 'apps/browsers',
