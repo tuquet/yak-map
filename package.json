@@ -1,20 +1,20 @@
 {
   "name": "@tuquet/yak-map",
+  "type": "module",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.14.0",
   "description": "Tu Quet's Yak Map",
+  "author": "Tuquet Team <dev@tuquet.com>",
+  "license": "MIT",
   "homepage": "https://github.com/tuquet/yak-map#readme",
-  "bugs": {
-    "url": "https://github.com/tuquet/yak-map/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tuquet/yak-map.git"
   },
-  "license": "MIT",
-  "author": "Tuquet Team <dev@tuquet.com>",
-  "type": "module",
-  "packageManager": "pnpm@10.14.0",
+  "bugs": {
+    "url": "https://github.com/tuquet/yak-map/issues"
+  },
   "engines": {
     "node": ">=20.18.0",
     "pnpm": ">=9.0.0"

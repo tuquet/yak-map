@@ -1,3 +1,5 @@
+import { defineNuxtPlugin } from '#app'
+
 export const DEFAULT_BUGSINK_DSN = 'https://tuquet@tuquet-error-relay.tunyk-93.workers.dev/1'
 
 const IGNORED_PATTERNS = [
@@ -44,15 +46,27 @@ function parseStackFrames(stack?: string) {
     .slice(1, 25)
     .map((line) => {
       const trimmed = line.trim()
-      const match = trimmed.match(/^at\s+(?:(.+?)\s+\()?(?:(.+?):(\d+):(\d+))\)?$/)
-      if (!match)
+      if (!trimmed.startsWith('at '))
+        return { filename: trimmed, function: '<anonymous>' }
+      const rest = trimmed.slice(3).trim()
+      const openIdx = rest.lastIndexOf(' (')
+      const fnName = openIdx > 0 ? rest.slice(0, openIdx).trim() : '<anonymous>'
+      const loc = openIdx > 0 && rest.endsWith(')') ? rest.slice(openIdx + 2, -1) : rest
+      const colIdx = loc.lastIndexOf(':')
+      const lineIdx = colIdx > 0 ? loc.lastIndexOf(':', colIdx - 1) : -1
+      if (lineIdx <= 0 || colIdx <= lineIdx)
+        return { filename: trimmed, function: '<anonymous>' }
+      const filename = loc.slice(0, lineIdx)
+      const lineno = Number(loc.slice(lineIdx + 1, colIdx))
+      const colno = Number(loc.slice(colIdx + 1))
+      if (!filename || Number.isNaN(lineno) || Number.isNaN(colno))
         return { filename: trimmed, function: '<anonymous>' }
       return {
-        colno: Number(match[4]),
-        filename: match[2],
-        function: match[1] || '<anonymous>',
-        in_app: !match[2].includes('node_modules'),
-        lineno: Number(match[3]),
+        colno,
+        filename,
+        function: fnName || '<anonymous>',
+        in_app: !filename.includes('node_modules'),
+        lineno,
       }
     })
     .reverse()

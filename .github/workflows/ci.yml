@@ -1,4 +1,4 @@
-name: "CI: test & lint"
+name: 'CI: test & lint'
 
 on:
   push:
@@ -59,8 +59,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send Telegram Notification
-        uses: tuquet/bot@main
-        with:
-          bot-token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          chat-id: ${{ secrets.TELEGRAM_CHAT_ID }}
-          status: ${{ needs.test.result }}
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATUS: ${{ needs.test.result }}
+        run: |
+          if [ -n "$BOT_TOKEN" ] && [ -n "$CHAT_ID" ]; then
+            EMOJI="✅"
+            [ "$STATUS" != "success" ] && EMOJI="❌"
+            curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${CHAT_ID}" \
+              -d "parse_mode=HTML" \
+              -d "text=${EMOJI} <b>yak-map</b> CI: <b>${STATUS}</b>" >/dev/null
+          fi
