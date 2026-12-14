@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onKeyStroke, useDark, useUrlSearchParams } from '@vueuse/core'
-import { computed, shallowRef } from 'vue'
+import { onKeyStroke, useDark, useIntervalFn, useUrlSearchParams } from '@vueuse/core'
+import { computed, ref, shallowRef, watch } from 'vue'
 import YakMap from '../components/YakMap.vue'
+
+const STEP_INTERVAL_MS = 3000
 
 const query = useUrlSearchParams('history', {
   initialValue: {
@@ -16,14 +18,11 @@ const query = useUrlSearchParams('history', {
 
 const isEditing = computed(() => import.meta.hot && query.mode === 'all')
 const isDark = useDark()
+const isLooping = ref(true)
 
 function toggleDark() {
   isDark.value = !isDark.value
 }
-
-onKeyStroke('ArrowRight', () => next())
-onKeyStroke('ArrowLeft', () => prev())
-onKeyStroke(' ', () => next())
 
 function onEdit(data: any) {
   if (import.meta.hot)
@@ -31,14 +30,84 @@ function onEdit(data: any) {
 }
 
 const map = shallowRef<InstanceType<typeof YakMap>>()
+const totalStops = computed(() => map.value?.stops || 1)
 
-function next() {
+const { isActive: isPlaying, pause, resume } = useIntervalFn(() => {
+  if (query.mode !== 'steps') {
+    pause()
+    return
+  }
+  const current = +query.clicks || 1
+  if (current < totalStops.value) {
+    next(false)
+  }
+  else if (isLooping.value) {
+    query.clicks = 1
+  }
+  else {
+    pause()
+  }
+}, STEP_INTERVAL_MS, { immediate: false })
+
+function restartTimerIfPlaying() {
+  if (isPlaying.value) {
+    pause()
+    resume()
+  }
+}
+
+function next(fromUser = true) {
   map.value?.next()
+  if (fromUser)
+    restartTimerIfPlaying()
 }
 
-function prev() {
+function prev(fromUser = true) {
   map.value?.prev()
+  if (fromUser)
+    restartTimerIfPlaying()
 }
+
+function startAutoTour() {
+  if (query.mode !== 'steps' || +query.clicks >= totalStops.value)
+    query.clicks = 1
+  query.mode = 'steps'
+  pause()
+  resume()
+}
+
+function togglePlay() {
+  if (isPlaying.value) {
+    pause()
+  }
+  else {
+    if (+query.clicks >= totalStops.value)
+      query.clicks = 1
+    resume()
+  }
+}
+
+function showFullGraph() {
+  pause()
+  query.mode = 'all'
+}
+
+watch(() => query.mode, (mode) => {
+  if (mode !== 'steps')
+    pause()
+})
+
+onKeyStroke('ArrowRight', () => next())
+onKeyStroke('ArrowLeft', () => prev())
+onKeyStroke(' ', (e) => {
+  if (query.mode === 'steps') {
+    e.preventDefault()
+    togglePlay()
+  }
+  else {
+    next()
+  }
+})
 </script>
 
 <template>
@@ -72,30 +141,60 @@ function prev() {
         <div i-ph-sun-duotone dark:i-ph-moon-duotone />
       </button>
     </div>
-    <div v-if="!query.embedded" flex="~ items-center gap-0.5" fixed bottom-4 right-4 z-100 rounded-1rem p2 text-gray backdrop-blur-md>
+    <div v-if="!query.embedded" flex="~ items-center gap-1" fixed bottom-4 right-4 z-100 border="1 gray/15" rounded-1rem bg="white/80 dark:neutral-950/80" p1.5 text-gray shadow-lg backdrop-blur-md>
       <template v-if="query.mode === 'steps'">
-        <button rounded-xl p3 hover:bg-gray:10 @click="prev()">
+        <button
+          rounded-xl p2.5 hover:bg-gray:10 flex="~ items-center gap-1.5"
+          :class="isPlaying ? 'text-teal-500 bg-teal:10' : ''"
+          :title="isPlaying ? 'Pause auto-play (3s)' : 'Auto-play every 3s'"
+          @click="togglePlay()"
+        >
+          <div :class="isPlaying ? 'i-ph-pause-duotone' : 'i-ph-play-duotone'" />
+          <span text-xs font-medium>{{ isPlaying ? 'Pause' : 'Play' }}</span>
+        </button>
+        <button rounded-xl p2.5 hover:bg-gray:10 title="Previous step" @click="prev()">
           <div i-ph-arrow-left-duotone />
         </button>
-        <button rounded-xl p3 hover:bg-gray:10 @click="next()">
+        <span px-1.5 text-xs font-mono tabular-nums op75>
+          {{ query.clicks }} / {{ totalStops }}
+        </span>
+        <button rounded-xl p2.5 hover:bg-gray:10 title="Next step" @click="next()">
           <div i-ph-arrow-right-duotone />
         </button>
-        <div border="l gray/10" mx2 h-20px w-1px />
-        <button rounded-xl p3 pr4 hover:bg-gray:10 flex="~ items-center gap-2" @click="query.mode = 'all'">
+        <button
+          rounded-xl p2.5 hover:bg-gray:10 flex="~ items-center gap-1"
+          :class="isLooping ? 'text-teal-500 bg-teal:10' : 'op50'"
+          :title="isLooping ? 'Loop enabled (wraps to step 1)' : 'Loop disabled'"
+          @click="isLooping = !isLooping"
+        >
+          <div i-ph-repeat-duotone />
+        </button>
+        <div border="l gray/15" mx1 h-20px w-1px />
+        <button rounded-xl p2.5 pr3.5 hover:bg-gray:10 flex="~ items-center gap-1.5" @click="showFullGraph()">
           <div i-ph-graph-duotone />
-          Show full graph
+          <span text-xs font-medium>Full graph</span>
         </button>
       </template>
-      <button
-        v-else rounded-xl bg-gray:5 p3 pr4 hover:bg-gray:10 flex="~ items-center gap-2"
-        @click="query.mode = 'steps';query.clicks = 1"
-      >
-        <div i-ph-play-duotone />
-        Show steps
-      </button>
+      <template v-else>
+        <button
+          rounded-xl bg-teal:10 p2.5 pr3.5 text-teal-500 hover:bg-teal:20 flex="~ items-center gap-1.5"
+          title="Auto-play tour from step 1 every 3s"
+          @click="startAutoTour()"
+        >
+          <div i-ph-play-duotone />
+          <span text-xs font-medium>Auto play (3s)</span>
+        </button>
+        <button
+          rounded-xl bg-gray:5 p2.5 pr3.5 hover:bg-gray:10 flex="~ items-center gap-1.5"
+          @click="query.mode = 'steps'; query.clicks = 1"
+        >
+          <div i-ph-arrow-right-duotone />
+          <span text-xs font-medium>Steps</span>
+        </button>
+      </template>
     </div>
     <div v-if="query.mode === 'steps'" fixed bottom-0 left-0 right-0 z-100>
-      <div h-1px :style="{ width: `${query.clicks / (map?.stops || 1) * 100}%` }" bg-teal />
+      <div h-2px bg-teal transition-all duration-500 ease-out :style="{ width: `${+query.clicks / totalStops * 100}%` }" />
     </div>
   </div>
 </template>

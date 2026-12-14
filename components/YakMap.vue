@@ -112,15 +112,15 @@ function toEdges(project: ProjectNode) {
   ]
 }
 
+const animationStops = computed(() => collection.value.filter(p => p.animateStop !== false))
+
 function next() {
-  clicks.value = Math.min(+clicks.value + 1, DATA.primary.length)
+  clicks.value = Math.min(+clicks.value + 1, animationStops.value.length)
 }
 
 function prev() {
   clicks.value = Math.max(+clicks.value - 1, 1)
 }
-
-const animationStops = computed(() => collection.value.filter(p => p.animateStop !== false))
 
 defineExpose({
   next,
@@ -240,14 +240,14 @@ onMounted(() => {
     nodes.remove(nodes.getIds().filter(id => !items.some(p => p.name === id)))
     edges.remove(edges.getIds().filter(id => !items.some(p => (id as string).startsWith(`${p.name}|`))))
 
-    // Fit all nodes
-    if (items.length >= DATA.primary.length || props.mode === 'all') {
+    // Fit all nodes when viewing full graph or reaching the final step
+    if (props.mode === 'all' || items.length >= collection.value.length) {
       // Reset previous animation, so it moves smoothly
       network.moveTo({ position: network.getViewPosition(), scale: network.getScale() })
       network.fit({
         animation: initiated
           ? {
-              duration: 1500,
+              duration: 1200,
               easingFunction: 'easeInOutQuad',
             }
           : undefined,
@@ -262,14 +262,14 @@ onMounted(() => {
         if (distance > 200 || !initiated || +clicks.value === 1) {
           // Reset previous animation, so it moves smoothly
           network.moveTo({ position: network.getViewPosition(), scale: network.getScale() })
-          // Focus on the node
+          // Focus on the node cleanly within the 3s step dwell window
           network.focus(
             node.name,
             {
               scale: props.focusScale,
               animation: initiated
                 ? {
-                    duration: 600 + distance * 2,
+                    duration: Math.min(1200, 500 + distance),
                     easingFunction: 'easeInOutQuad',
                   }
                 : false,
