@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.14.0",
-  "description": "Tu Quet's Yak Map",
+  "description": "Nguyen Dinh Tu's Yak Map",
   "author": "Tuquet Team <dev@tuquet.com>",
   "license": "MIT",
   "homepage": "https://github.com/tuquet/yak-map#readme",
